@@ -4,12 +4,22 @@
 
 ## 構成
 
-Rails と PostgreSQL をやめ、次の構成に置き換えています。
+Rails と PostgreSQL をやめ、次の構成に置き換えています。使う Cloudflare の機能は Workers、D1、静的アセットだけです。
 
 - [Hono](https://hono.dev/) を Cloudflare Workers で動かす
 - 投稿・ユーザー・いいねは Cloudflare D1（SQLite）
-- 画像と CSS は Workers の静的アセット
+- 画像、CSS、ヒエログリフ用のフォントは Workers の静的アセット
 - ログインはパスワードなし。ボタンを押すと 5 人のファラオの誰かになる
+
+ページの表示に必要なものは同じオリジンから配信します。日本語は端末のフォント、ヒエログリフは同梱の Noto Sans Egyptian Hieroglyphs（SIL Open Font License）です。共有ボタンを押したときだけ X を開きます。
+
+## 料金
+
+Workers Paid の月額 5 ドルに収める前提です。静的アセットへのリクエストは無料で、Worker が動くのは HTML と投稿のときだけです。画像や CSS のために Worker を起動しないよう、`run_worker_first` は入れていません。1 リクエストの CPU は 200 ミリ秒で打ち切ります。
+
+Paid に含まれる範囲は、リクエスト 1000 万回、CPU 3000 万ミリ秒、D1 の読み取り 250 億行、書き込み 5000 万行、保存 5 GB です。このアプリの画面表示と投稿は、その範囲に収まる使い方です。
+
+請求を 5 ドルで止めるには、Cloudflare のダッシュボードで Workers の追加課金の上限を 0 ドルにしてください。上限に達すると新しい呼び出しは止まり、サブスクリプションの 5 ドルを超えません。
 
 ## 日本語の変換
 
@@ -45,4 +55,4 @@ npm run db:migrate:remote
 npm run deploy
 ```
 
-`SESSION_SECRET` が無いときは開発用の固定値で署名します。本番では必ず secret を設定してください。
+`SESSION_SECRET` が無いときは開発用の固定値で署名します。本番では必ず secret を設定してください。デプロイ後は、Workers の追加課金の上限を 0 ドルにしてください。

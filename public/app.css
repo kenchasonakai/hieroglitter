@@ -1,23 +1,153 @@
-body {
-  background-color: #deb887;
-  padding-top: 70px;
-  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif, "Noto Sans Egyptian Hieroglyphs";
+@font-face {
+  font-family: "Noto Sans Egyptian Hieroglyphs";
+  src: url("/fonts/NotoSansEgyptianHieroglyphs-Regular.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+13000-1342F;
 }
 
-.container-fluid {
-  margin-right: auto;
-  margin-left: auto;
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #deb887;
+  color: #111;
+  padding-top: 64px;
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", "Meiryo", sans-serif, "Noto Sans Egyptian Hieroglyphs";
+}
+
+a {
+  color: #0b57d0;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 16px;
+  background: #343a40;
+  color: #fff;
+}
+
+.brand {
+  font-size: 1.25rem;
+}
+
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 12px 48px;
+}
+
+.panel {
   max-width: 700px;
+  margin: 12px auto;
+  padding: 16px 16px 8px;
+  background: #f5f5f5;
+}
+
+.panel h3 {
+  margin: 16px 0 8px;
+}
+
+.panel p,
+.panel label,
+.posts .user {
+  color: #111;
+  font-size: 1.25rem;
+  line-height: 1.9;
+}
+
+.composer {
+  border: 1px solid #ddd;
+  padding: 8px 12px 12px;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 90px;
+  border: 0;
+  resize: vertical;
+  background: #fff;
+  color: #222;
+  font: inherit;
+  font-size: 1.25rem;
+}
+
+textarea::placeholder {
+  color: #444;
+  opacity: 1;
+}
+
+.actions {
+  text-align: right;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-primary {
+  margin-top: 8px;
+  padding: 8px 14px;
+  border-radius: 4px;
+  background: #007bff;
+  color: #fff;
+  font-size: 1.15rem;
+}
+
+.btn-link {
+  padding: 0;
+  color: #007bff;
+}
+
+.icon {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+}
+
+.alert {
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  border-radius: 4px;
+  color: #111;
+  font-size: 1.35rem;
+  line-height: 2;
+}
+
+.alert-success {
+  background: #d4edda;
+}
+
+.alert-danger {
+  background: #f8d7da;
 }
 
 .posts {
   list-style: none;
+  margin: 0;
   padding: 0;
 }
 
 .posts li {
   padding: 10px 0;
-  border-top: 1px solid #dddddd;
+  border-top: 1px solid #ddd;
   overflow: auto;
 }
 
@@ -29,53 +159,34 @@ body {
   margin-right: 10px;
 }
 
-.container-fluid p,
-.container-fluid label,
-.posts .user {
-  color: #111;
-  font-size: 1.25rem;
-  line-height: 1.9;
-}
-
-.posts .user {
+.posts .user,
+.posts .content,
+.favarite {
   margin-left: 60px;
 }
 
 .posts .content {
   display: block;
-  word-wrap: break-word;
-  margin-left: 60px;
   color: #111;
   font-size: 1.7rem;
   line-height: 2;
+  overflow-wrap: anywhere;
 }
 
-.alert {
-  color: #111;
-  font-size: 1.35rem;
-  line-height: 2;
-}
-
-.btn-primary {
-  font-size: 1.15rem;
-}
-
-textarea.form-control {
-  color: #222;
-  font-size: 1.25rem;
-}
-
-textarea.form-control::placeholder {
-  color: #444;
-  opacity: 1;
-}
-
-.posts .favarite {
-  margin-left: 60px;
-}
-
-.posts .favarite form {
+.favarite form {
   display: inline;
+}
+
+.favarite .icon,
+.posts .user .icon {
+  width: 1.5em;
+  height: 1.5em;
+}
+
+.more-link {
+  display: inline-block;
+  margin: 12px 0;
+  font-size: 1.15rem;
 }
 
 .logout-menu {
@@ -92,17 +203,21 @@ textarea.form-control::placeholder {
   display: none;
 }
 
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 .logout-panel {
   position: absolute;
   right: 0;
   z-index: 20;
-  background: #fff;
-  min-width: 160px;
+  min-width: 180px;
   padding: 8px;
+  background: #fff;
+  color: #111;
   border-radius: 4px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-}
-
-textarea.form-control {
-  min-height: 90px;
 }

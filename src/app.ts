@@ -25,7 +25,6 @@ import {
 
 export type Env = {
   DB: D1Database;
-  ASSETS?: Fetcher;
   SESSION_SECRET?: string;
 };
 
@@ -87,11 +86,6 @@ export function createApp(options: AppOptions = {}) {
   const app = new Hono<{ Bindings: Env; Variables: Variables }>();
 
   app.use("*", async (c, next) => {
-    const path = new URL(c.req.url).pathname;
-    const assets = c.env?.ASSETS;
-    if (assets && /\.[a-z0-9]+$/i.test(path)) {
-      return assets.fetch(c.req.raw);
-    }
     c.set("db", options.db ?? fromD1(c.env.DB));
     c.set("secret", options.secret ?? c.env.SESSION_SECRET ?? DEV_SESSION_SECRET);
     await next();
