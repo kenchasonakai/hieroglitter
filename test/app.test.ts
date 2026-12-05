@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { DatabaseSync } from "node:sqlite";
+import * as sqlite from "node:sqlite";
 import { beforeEach, describe, expect, it } from "vitest";
 import { createApp } from "../src/app";
 import type { Sql } from "../src/db";
@@ -25,19 +25,36 @@ class CookieJar {
   }
 }
 
+type SqliteConnection = {
+  exec(source: string): void;
+  prepare(sql: string): {
+    all(...params: unknown[]): unknown[];
+    get(...params: unknown[]): unknown;
+    run(...params: unknown[]): unknown;
+  };
+};
+
+function openDatabase(): SqliteConnection {
+  const api = sqlite as typeof sqlite & {
+    Database?: new (path: string) => SqliteConnection;
+  };
+  const Constructor = api.Database ?? sqlite.DatabaseSync;
+  return new Constructor(":memory:");
+}
+
 function createTestDb(): Sql {
-  const sqlite = new DatabaseSync(":memory:");
-  sqlite.exec("PRAGMA foreign_keys = ON");
-  sqlite.exec(readFileSync(new URL("../migrations/0001_init.sql", import.meta.url), "utf8"));
+  const database = openDatabase();
+  database.exec("PRAGMA foreign_keys = ON");
+  database.exec(readFileSync(new URL("../migrations/0001_init.sql", import.meta.url), "utf8"));
   return {
     async all(query, ...params) {
-      return sqlite.prepare(query).all(...params) as never[];
+      return database.prepare(query).all(...params) as never[];
     },
     async get(query, ...params) {
-      return sqlite.prepare(query).get(...params) as never;
+      return database.prepare(query).get(...params) as never;
     },
     async run(query, ...params) {
-      sqlite.prepare(query).run(...params);
+      database.prepare(query).run(...params);
     },
   };
 }

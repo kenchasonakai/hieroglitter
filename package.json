@@ -4,6 +4,9 @@
   "license": "UNLICENSED",
   "version": "0.2.0",
   "type": "module",
+  "engines": {
+    "node": ">=26.14.0 <27"
+  },
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
@@ -14,13 +17,14 @@
     "dict:build": "node scripts/build-dictionary.mjs"
   },
   "dependencies": {
-    "hono": "^4.10.7"
+    "hono": "^4.13.23"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261201.1",
-    "@types/node": "^22.19.1",
-    "typescript": "^5.9.3",
-    "vitest": "^3.2.4",
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2",
     "wrangler": "^4.171.0"
   }
 }

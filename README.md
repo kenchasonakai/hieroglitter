@@ -33,6 +33,8 @@ Yahoo のルビ振り API は終了しているので、外部 API は使って�
 
 ## ローカル
 
+Node.js 26 の LTS（26.14.0 以降）を使います。22 は保守期間で、20 はサポートが終わっています。
+
 ```bash
 npm install
 npm run db:migrate
