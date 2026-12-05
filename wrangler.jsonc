@@ -13,7 +13,7 @@
     {
       "binding": "DB",
       "database_name": "hieroglitter",
-      "database_id": "00000000-0000-0000-0000-000000000001",
+      "database_id": "23e11cdf-02b2-4f71-a9da-8952e80ec1bf",
       "migrations_dir": "migrations"
     }
   ]
