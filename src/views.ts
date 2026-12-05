@@ -48,21 +48,22 @@ const ICONS = {
 function flashAlert(flash: FlashKind | null): string {
   if (!flash) return "";
   const message = flash === "success" ? FLASH_SUCCESS : FLASH_DANGER;
-  return `<div class="alert alert-${flash}">${escapeHtml(message)}</div>`;
+  const kind = flash === "success" ? "notice-ok" : "notice-bad";
+  return `<div class="notice ${kind}">${escapeHtml(message)}</div>`;
 }
 
 function postItem(post: PostCard, pageUrl: string): string {
   const share = `https://twitter.com/share?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(post.hieroglyphics)}`;
   return `<li id="micropost-${post.id}">
     <img src="${escapeHtml(post.user_avatar)}" width="50" height="50" alt="">
-    <span class="user">@${escapeHtml(post.user_name)}
-      <a class="btn" href="${escapeHtml(share)}" target="_blank" rel="noopener noreferrer">${ICONS.share}</a>
+    <span class="post-user">@${escapeHtml(post.user_name)}
+      <a class="icon-button" href="${escapeHtml(share)}" target="_blank" rel="noopener noreferrer">${ICONS.share}</a>
     </span>
-    <span class="content">${escapeHtml(post.hieroglyphics)}</span>
+    <span class="post-text">${escapeHtml(post.hieroglyphics)}</span>
     <span class="favarite">
       <form method="post" action="/favorites" data-favorite>
         <input type="hidden" name="post_id" value="${post.id}">
-        <button type="submit" class="btn btn-link" aria-label="favorite">${ICONS.cat}</button>
+        <button type="submit" class="icon-button" aria-label="favorite">${ICONS.cat}</button>
         <span id="favorite-${post.id}" data-count>(${post.favorite_count})</span>
       </form>
     </span>
@@ -83,7 +84,7 @@ function logoutMenu(user: Viewer): string {
     <summary><img src="${escapeHtml(user.avatar)}" class="avatar" alt="${escapeHtml(user.name)}"></summary>
     <div class="logout-panel">
       <form method="post" action="/logout">
-        <button type="submit" class="btn">${ICONS.door} 𓃭𓍯𓎼𓍯𓅱𓏏</button>
+        <button type="submit" class="menu-button">${ICONS.door} 𓃭𓍯𓎼𓍯𓅱𓏏</button>
       </form>
     </div>
   </details>`;
@@ -112,10 +113,10 @@ function layout(options: {
   <link rel="stylesheet" href="/app.css">
 </head>
 <body>
-  <nav class="navbar">
-    <div class="brand">hieroglitter</div>
+  <header class="topbar">
+    <div class="topbar-name">hieroglitter</div>
     ${options.user ? logoutMenu(options.user) : ""}
-  </nav>
+  </header>
   <div class="page">
     ${options.main}
   </div>
@@ -125,7 +126,7 @@ function layout(options: {
 }
 
 export function loginPage(origin: string): string {
-  const main = `<div class="panel">
+  const main = `<div class="sheet">
     <div>
       <h3>こんにちはファラオ</h3>
       <p>𓏏𓎛𓇋𓋴 𓇋𓋴 𓄿 𓃀𓍯𓄿𓂋𓂧 𓆑𓍯𓂋 𓏤𓎛𓄿𓂋𓄿𓍯𓎛</p>
@@ -135,10 +136,10 @@ export function loginPage(origin: string): string {
       <p>𓏤𓂋𓇋𓋴𓋴 𓏏𓎛𓇋 𓎡𓄿𓏏 𓃀𓅱𓏏𓏏𓍯𓈖 𓍯𓈖 𓄿 𓎼𓍯𓍯𓂧 𓏤𓍯𓋴𓏏 𓄿𓈖𓂧 𓏏𓇋𓃭𓃭 𓏤𓎛𓄿𓂋𓄿𓍯𓎛 𓅱𓎛𓄿𓏏 𓇋𓍯𓅱 𓃭𓇋𓎡𓇋</p>
       <h3>ファラオの方はこちら</h3>
       <form method="post" action="/login">
-        <button type="submit" class="btn btn-primary">𓏤𓎛𓄿𓂋𓄿𓍯𓎛𓃭𓍯𓎼𓇋𓈖</button>
+        <button type="submit" class="submit">𓏤𓎛𓄿𓂋𓄿𓍯𓎛𓃭𓍯𓎼𓇋𓈖</button>
       </form>
       <h3>平民はこちら</h3>
-      <a href="https://www.google.com/" class="my-2">ファラオになる方法を調べる</a>
+      <a class="quiet-link" href="https://www.google.com/">ファラオになる方法を調べる</a>
     </div>
   </div>`;
   return layout({ origin, user: null, flash: null, main });
@@ -152,7 +153,7 @@ export function timelinePage(options: {
   nextPage: number | null;
 }): string {
   const pageUrl = `${options.origin}/`;
-  const main = `<div class="panel">
+  const main = `<div class="sheet">
     <div>
       ${flashAlert(options.flash)}
       <form method="post" action="/posts">
@@ -160,7 +161,7 @@ export function timelinePage(options: {
           <label for="post_body">𓃀𓍯𓂧𓇋</label>
           <textarea id="post_body" name="body" placeholder="𓏤𓃭𓊃 𓅱𓂋𓇋𓏏𓇋 𓃀𓇋 𓄿𓃭𓏤𓎛𓄿𓃀𓇋𓏏 𓍯𓂋 𓆓𓄿𓏤𓄿𓈖𓇋𓋴𓇋"></textarea>
           <div class="actions">
-            <button type="submit" class="btn btn-primary">${ICONS.send} 𓋴𓇋𓈖𓂧</button>
+            <button type="submit" class="submit">${ICONS.send} 𓋴𓇋𓈖𓂧</button>
           </div>
         </div>
       </form>
@@ -176,6 +177,6 @@ export function timelinePage(options: {
 }
 
 export function notFoundPage(origin: string, user: Viewer | null): string {
-  const main = `<div class="panel"><p>その石板は見つかりません。</p></div>`;
+  const main = `<div class="sheet"><p>その石板は見つかりません。</p></div>`;
   return layout({ origin, user, flash: null, main });
 }

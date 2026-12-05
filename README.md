@@ -11,7 +11,7 @@ Rails と PostgreSQL をやめ、次の構成に置き換えています。使�
 - 画像、CSS、ヒエログリフ用のフォントは Workers の静的アセット
 - ログインはパスワードなし。ボタンを押すと 5 人のファラオの誰かになる
 
-ページの表示に必要なものは同じオリジンから配信します。日本語は端末のフォント、ヒエログリフは同梱の Noto Sans Egyptian Hieroglyphs（SIL Open Font License）です。共有ボタンを押したときだけ X を開きます。
+ページの表示に必要なものは同じオリジンから配信します。見た目は Bootstrap を使わず、以前の画面（砂色の背景、暗いバー、幅 700px の欄、青いボタン）を自前の CSS で再現しています。日本語は端末のフォント、ヒエログリフは同梱の Noto Sans Egyptian Hieroglyphs（SIL Open Font License）です。共有ボタンを押したときだけ X を開きます。
 
 ## 料金
 
