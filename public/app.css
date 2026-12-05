@@ -1,0 +1,108 @@
+body {
+  background-color: #deb887;
+  padding-top: 70px;
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif, "Noto Sans Egyptian Hieroglyphs";
+}
+
+.container-fluid {
+  margin-right: auto;
+  margin-left: auto;
+  max-width: 700px;
+}
+
+.posts {
+  list-style: none;
+  padding: 0;
+}
+
+.posts li {
+  padding: 10px 0;
+  border-top: 1px solid #dddddd;
+  overflow: auto;
+}
+
+.posts img {
+  float: left;
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  margin-right: 10px;
+}
+
+.container-fluid p,
+.container-fluid label,
+.posts .user {
+  color: #111;
+  font-size: 1.25rem;
+  line-height: 1.9;
+}
+
+.posts .user {
+  margin-left: 60px;
+}
+
+.posts .content {
+  display: block;
+  word-wrap: break-word;
+  margin-left: 60px;
+  color: #111;
+  font-size: 1.7rem;
+  line-height: 2;
+}
+
+.alert {
+  color: #111;
+  font-size: 1.35rem;
+  line-height: 2;
+}
+
+.btn-primary {
+  font-size: 1.15rem;
+}
+
+textarea.form-control {
+  color: #222;
+  font-size: 1.25rem;
+}
+
+textarea.form-control::placeholder {
+  color: #444;
+  opacity: 1;
+}
+
+.posts .favarite {
+  margin-left: 60px;
+}
+
+.posts .favarite form {
+  display: inline;
+}
+
+.logout-menu {
+  margin-left: auto;
+  position: relative;
+}
+
+.logout-menu > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.logout-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.logout-panel {
+  position: absolute;
+  right: 0;
+  z-index: 20;
+  background: #fff;
+  min-width: 160px;
+  padding: 8px;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+textarea.form-control {
+  min-height: 90px;
+}

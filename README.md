@@ -1,16 +1,48 @@
-# README
+# hieroglitter
 
-# 概要
-ヒエログリフで情報を共有し合うファラオのためのSNSです。
-## 課題
-世情が目まぐるしく変化するエジプトにおいて情報をいち早く得るためにはSNSの活用が必須。
-だが世界のファラオたちが日常で使っている言語は多岐にわたり翻訳コストがかかってしまう。
-## 解決
-ファラオ間の共通語であるヒエログリフであれば翻訳コストをかけずに情報交換が可能。
-また下々のものには読めないので情報の秘匿性もばっちり。
-そんなファラオたちのファラオたちによるファラオたちのためのSNSがhieroglitterです。
-## 未来
-ファラオ間の情報交換により、民のコントロールはたやすくなり氾濫にも素早く対処できるでしょう。
+ファラオがヒエログリフで近況を書き込む小さな SNS です。日本語かアルファベットで投稿すると、ヒエログリフに変換されてタイムラインに並びます。
 
-## ER図
-https://drawsql.app/kenchaso/diagrams/hieroglitter#
+## 構成
+
+Rails と PostgreSQL をやめ、次の構成に置き換えています。
+
+- [Hono](https://hono.dev/) を Cloudflare Workers で動かす
+- 投稿・ユーザー・いいねは Cloudflare D1（SQLite）
+- 画像と CSS は Workers の静的アセット
+- ログインはパスワードなし。ボタンを押すと 5 人のファラオの誰かになる
+
+## 日本語の変換
+
+Yahoo のルビ振り API は終了しているので、外部 API は使っていません。Worker の中で次の順に変換します。
+
+1. 漢字をひらがなにする。辞書は [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html) の常用語と、常用漢字の音訓です。データは [EDRDG](https://www.edrdg.org/edrdg/licence.html) の CC BY-SA 4.0 です。
+2. 仮名を 1 文字ずつローマ字にする。小さい「ょ」などは、以前の miyabi 0.1.1 と同じく読みから落とします。
+3. アルファベットをヒエログリフにする。対応は pharaoh_lang と同じです。
+
+辞書を作り直すときは `npm run dict:build` を実行します。
+
+## ローカル
+
+```bash
+npm install
+npm run db:migrate
+npm run dev
+```
+
+ブラウザで http://localhost:8787 を開きます。
+
+## デプロイ
+
+```bash
+npx wrangler d1 create hieroglitter
+```
+
+表示された `database_id` を `wrangler.jsonc` に書き、セッション用の秘密を置いてから反映します。
+
+```bash
+npx wrangler secret put SESSION_SECRET
+npm run db:migrate:remote
+npm run deploy
+```
+
+`SESSION_SECRET` が無いときは開発用の固定値で署名します。本番では必ず secret を設定してください。

@@ -2,15 +2,24 @@
   "name": "hieroglitter",
   "private": true,
   "license": "UNLICENSED",
-  "dependencies": {
-    "@rails/actioncable": "^6.0.0",
-    "@rails/activestorage": "^6.0.0",
-    "@rails/ujs": "^6.0.0",
-    "@rails/webpacker": "^5.0.0",
-    "turbolinks": "^5.2.0"
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "db:migrate": "wrangler d1 migrations apply hieroglitter --local",
+    "db:migrate:remote": "wrangler d1 migrations apply hieroglitter --remote",
+    "dict:build": "node scripts/build-dictionary.mjs"
   },
-  "version": "0.1.0",
+  "dependencies": {
+    "hono": "^4.10.7"
+  },
   "devDependencies": {
-    "webpack-dev-server": "^3.11.2"
+    "@cloudflare/workers-types": "^5.20261201.1",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4",
+    "wrangler": "^4.171.0"
   }
 }
