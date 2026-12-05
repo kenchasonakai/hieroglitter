@@ -31,17 +31,17 @@ function icon(path: string): string {
 }
 
 const ICONS = {
-  send: icon(
-    `<path fill="currentColor" d="M3 11h11V8l7 4-7 4v-3H3v-2zm2 8v-2h4v2H5zm8 0v-2h2v2h-2z"/>`,
+  carry: icon(
+    `<circle cx="5.2" cy="6.2" r="1.7" fill="currentColor"/><circle cx="18.8" cy="6.2" r="1.7" fill="currentColor"/><path fill="currentColor" d="M3.2 9.1h4.3l.5 8.2H3.4zm13.3 0h4.3l-.3 8.2h-4.6zM1.6 8.2h20.8v2H1.6z"/><path fill="currentColor" d="M7.2 7.4h9.6v2.6H7.2z"/>`,
   ),
   share: icon(
-    `<path fill="#1d9bf0" d="M8 6c1.5 1.2 3.2 2 5.2 2V5l6 5.2-6 5.3v-3.1c-3.2-.2-5.6 1-7.6 3.2.6-3.2 2.2-6.2 2.4-9.6z"/>`,
+    `<path fill="#1d9bf0" d="M21.2 6.2c-.6.3-1.3.5-2 .5.7-.4 1.2-1.1 1.5-1.9-.7.4-1.4.7-2.2.8a3.3 3.3 0 0 0-5.6 3c0 .3 0 .5.1.8-2.7-.1-5.1-1.4-6.7-3.4-.3.5-.4 1.1-.4 1.7 0 1.2.6 2.2 1.5 2.8-.5 0-1.1-.2-1.5-.4 0 1.6 1.1 3 2.7 3.3-.3.1-.6.1-.9.1l-.7-.1c.4 1.3 1.7 2.3 3.2 2.3A6.6 6.6 0 0 1 3 16.8a9.3 9.3 0 0 0 5 1.5c6.1 0 9.4-5 9.4-9.4v-.4c.6-.5 1.2-1 1.8-1.7z"/>`,
   ),
   cat: icon(
-    `<path fill="currentColor" d="M5 11 8 4l2 5h4l2-5 3 7c1 4-1 8-7 8s-8-4-7-8zm4.2 3.2a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4zm5.6 0a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4zM9 16h6l-1 1.5h-4z"/>`,
+    `<path fill="currentColor" d="M4.2 11.2 7.6 3.8 10 8.2h4l2.4-4.4 3.4 7.4c1.3 1.5 2.1 3.2 2.1 5 0 3.6-2.8 6-6.6 6H8.7c-3.8 0-6.6-2.4-6.6-6 0-1.8.8-3.5 2.1-5zm3.3 2.4a1.35 1.35 0 1 0 .02 2.7 1.35 1.35 0 0 0-.02-2.7zm7.9 0a1.35 1.35 0 1 0 .02 2.7 1.35 1.35 0 0 0-.02-2.7zM8.6 17.2h6.8c-.5 1.2-1.7 1.9-3.4 1.9s-2.9-.7-3.4-1.9z"/>`,
   ),
-  door: icon(
-    `<path fill="none" stroke="currentColor" stroke-width="2" d="M6 4h8v16H6zM14 12h5m-2-2 2 2-2 2"/>`,
+  gate: icon(
+    `<path fill="currentColor" d="M2.5 21V9.2L12 3.2l9.5 6V21h-6.2v-6.4c0-1.8-1.5-3.2-3.3-3.2s-3.3 1.4-3.3 3.2V21H2.5zm2.2-1.8h2.6v-4.6c0-.9.8-1.6 1.7-1.6h5c.9 0 1.7.7 1.7 1.6v4.6h2.6V10L12 5.6 4.7 10v9.2z"/>`,
   ),
 };
 
@@ -57,7 +57,7 @@ function postItem(post: PostCard, pageUrl: string): string {
   return `<li id="micropost-${post.id}">
     <img src="${escapeHtml(post.user_avatar)}" width="50" height="50" alt="">
     <span class="post-user">@${escapeHtml(post.user_name)}
-      <a class="icon-button" href="${escapeHtml(share)}" target="_blank" rel="noopener noreferrer">${ICONS.share}</a>
+      <a class="icon-button share" href="${escapeHtml(share)}" target="_blank" rel="noopener noreferrer" aria-label="share">${ICONS.share}</a>
     </span>
     <span class="post-text">${escapeHtml(post.hieroglyphics)}</span>
     <span class="favarite">
@@ -84,7 +84,7 @@ function logoutMenu(user: Viewer): string {
     <summary><img src="${escapeHtml(user.avatar)}" class="avatar" alt="${escapeHtml(user.name)}"></summary>
     <div class="logout-panel">
       <form method="post" action="/logout">
-        <button type="submit" class="menu-button">${ICONS.door} 𓃭𓍯𓎼𓍯𓅱𓏏</button>
+        <button type="submit" class="menu-button">${ICONS.gate} 𓃭𓍯𓎼𓍯𓅱𓏏</button>
       </form>
     </div>
   </details>`;
@@ -161,7 +161,7 @@ export function timelinePage(options: {
           <label for="post_body">𓃀𓍯𓂧𓇋</label>
           <textarea id="post_body" name="body" placeholder="𓏤𓃭𓊃 𓅱𓂋𓇋𓏏𓇋 𓃀𓇋 𓄿𓃭𓏤𓎛𓄿𓃀𓇋𓏏 𓍯𓂋 𓆓𓄿𓏤𓄿𓈖𓇋𓋴𓇋"></textarea>
           <div class="actions">
-            <button type="submit" class="submit">${ICONS.send} 𓋴𓇋𓈖𓂧</button>
+            <button type="submit" class="submit">${ICONS.carry} 𓋴𓇋𓈖𓂧</button>
           </div>
         </div>
       </form>
