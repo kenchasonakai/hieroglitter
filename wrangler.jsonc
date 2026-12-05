@@ -6,6 +6,12 @@
   "limits": {
     "cpu_ms": 200
   },
+  "routes": [
+    {
+      "pattern": "hieroglitter.mochimochifarao.com",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": "./public"
   },
