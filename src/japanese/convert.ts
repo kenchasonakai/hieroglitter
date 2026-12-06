@@ -6,9 +6,15 @@ import { KANJI_DICTIONARY, WORD_DICTIONARY } from "../dict/generated";
  * 1. 自前の辞書で漢字をひらがなにする（JMdict の常用語 + 常用漢字の音訓）
  * 2. 1文字ずつローマ字にする。小さい仮名は旧 miyabi 0.1.1 と同じく落とす
  * 3. アルファベットをヒエログリフにする（pharaoh_lang と同じ対応表）
+ *
+ * 辞書で読めない漢字は消さずに、絵として目立つヒエログリフを1文字当てる。
+ * どれを当てるかは文字コードで決めるので、同じ漢字はいつも同じ記号になる。
  */
 
 export const BLANK_HIEROGLYPH = "𓋴𓏤𓄿𓎡𓇋";
+
+/** 読めない漢字の代わりに出す記号。人、女、ホルスの目、牛、魚、スカラベ、太陽、アンク。 */
+export const UNREADABLE_KANJI_HIEROGLYPHS = ["𓀀", "𓁐", "𓂀", "𓃒", "𓆛", "𓆣", "𓇳", "𓋹"] as const;
 
 const LETTERS: Record<string, string> = {
   A: "𓄿",
@@ -173,10 +179,15 @@ function firstKunStem(entry: KanjiReading): string {
   return "";
 }
 
+function charAt(input: string, index: number): string {
+  const code = input.codePointAt(index);
+  return code === undefined ? "" : String.fromCodePoint(code);
+}
+
 function readSingleKanji(char: string, following: string): string {
   const entry = kanji.get(char);
-  if (!entry) return "";
-  if (HAN.test(following[0] ?? "")) {
+  if (!entry) return words.get(char) ?? "";
+  if (HAN.test(charAt(following, 0))) {
     if (entry.on[0]) return kataToHira(entry.on[0]);
     return firstKunStem(entry);
   }
@@ -197,15 +208,18 @@ function longestWord(input: string, index: number): WordHit | null {
   return null;
 }
 
+/**
+ * 漢字をひらがなにする。辞書で読めない漢字はそのまま残す。
+ */
 export function toHiragana(input: string): string {
   let index = 0;
   let result = "";
   let repeatedReading = "";
   while (index < input.length) {
-    const char = input[index] ?? "";
+    const char = charAt(input, index);
     if (char === "々" && repeatedReading) {
       result += repeatedReading;
-      index += 1;
+      index += char.length;
       continue;
     }
     if (HAN.test(char)) {
@@ -216,24 +230,36 @@ export function toHiragana(input: string): string {
         index += match.length;
         continue;
       }
-      const reading = readSingleKanji(char, input.slice(index + 1));
+      const reading = readSingleKanji(char, input.slice(index + char.length)) || char;
       result += reading;
       repeatedReading = reading;
-      index += 1;
+      index += char.length;
       continue;
     }
     result += char;
     repeatedReading = "";
-    index += 1;
+    index += char.length;
   }
   return result;
 }
 
+export function unreadableKanjiHieroglyph(char: string): string {
+  const code = char.codePointAt(0) ?? 0;
+  return UNREADABLE_KANJI_HIEROGLYPHS[code % UNREADABLE_KANJI_HIEROGLYPHS.length] ?? "";
+}
+
+/**
+ * ひらがなをローマ字にする。読めずに残った漢字は、代わりのヒエログリフにしておく。
+ */
 export function toRoman(input: string): string {
   let result = "";
   for (const char of input) {
     if (/^[a-zA-Z]$/.test(char)) {
       result += char.toUpperCase();
+      continue;
+    }
+    if (HAN.test(char)) {
+      result += unreadableKanjiHieroglyph(char);
       continue;
     }
     const roman = KANA_TO_ROMAN[toKatakanaChar(char)];

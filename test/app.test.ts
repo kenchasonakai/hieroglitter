@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { createApp } from "../src/app";
 import type { Sql } from "../src/db";
 import { FLASH_DANGER, FLASH_SUCCESS } from "../src/copy";
-import { toHieroglyphics } from "../src/japanese/convert";
+import { BLANK_HIEROGLYPH, toHieroglyphics } from "../src/japanese/convert";
 
 class CookieJar {
   private values = new Map<string, string>();
@@ -122,6 +122,16 @@ describe("タイムライン", () => {
     const html = await page.text();
     expect(html).toContain(FLASH_SUCCESS);
     expect(html).toContain(toHieroglyphics("今日はいい天気"));
+  });
+
+  it("辞書にない漢字だけの投稿も空にならずに表示する", async () => {
+    const page = await follow(app, jar, "/posts", form("/posts", { body: "𠮷龍" }));
+    const html = await page.text();
+    expect(html).toContain(FLASH_SUCCESS);
+    expect(html).toContain(toHieroglyphics("𠮷龍"));
+    const saved = await db.get<{ hieroglyphics: string }>("SELECT hieroglyphics FROM posts");
+    expect(saved?.hieroglyphics).toBe(toHieroglyphics("𠮷龍"));
+    expect(saved?.hieroglyphics).not.toBe(BLANK_HIEROGLYPH);
   });
 
   it("数字と空文字は投稿できない", async () => {
