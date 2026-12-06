@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hieroglitter",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "limits": {
+    "cpu_ms": 200
+  },
+  "routes": [
+    {
+      "pattern": "hieroglitter.mochimochifarao.com",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "./public"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "hieroglitter",
+      "database_id": "23e11cdf-02b2-4f71-a9da-8952e80ec1bf",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
