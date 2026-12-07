@@ -114,8 +114,8 @@ describe("タイムライン", () => {
     const guest = new CookieJar();
     const html = await (await follow(app, guest, "/login")).text();
     expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
-    expect(html).toMatch(/<meta property="og:image" content="https?:\/\/[^"]+\/og\.png">/);
-    expect(html).toMatch(/<meta name="twitter:image" content="https?:\/\/[^"]+\/og\.png">/);
+    expect(html).toMatch(/<meta property="og:image" content="https?:\/\/[^"]+\/og\.png\?v=\d+">/);
+    expect(html).toMatch(/<meta name="twitter:image" content="https?:\/\/[^"]+\/og\.png\?v=\d+">/);
     expect(html).toContain('<meta property="og:image:width" content="1200">');
     expect(html).toContain('<meta property="og:image:height" content="630">');
     expect(readFileSync("public/og.png").subarray(0, 4).toString("hex")).toBe("89504e47");

@@ -96,7 +96,7 @@ function layout(options: {
   flash: FlashKind | null;
   main: string;
 }): string {
-  const image = `${options.origin}/og.png`;
+  const image = `${options.origin}/og.png?v=2`;
   const description = "𓇋𓈖𓆑𓍯𓂋𓅓𓄿𓏏𓇋𓍯𓈖 𓋴𓎛𓄿𓂋𓇋𓈖𓎼 𓄿𓏤𓏤 𓆑𓍯𓂋 𓏤𓎛𓄿𓂋𓄿𓍯𓎛";
   return `<!DOCTYPE html>
 <html lang="ja">
