@@ -96,7 +96,7 @@ function layout(options: {
   flash: FlashKind | null;
   main: string;
 }): string {
-  const image = `${options.origin}/og.png`;
+  const image = `${options.origin}/og.png?v=2`;
   const description = "𓇋𓈖𓆑𓍯𓂋𓅓𓄿𓏏𓇋𓍯𓈖 𓋴𓎛𓄿𓂋𓇋𓈖𓎼 𓄿𓏤𓏤 𓆑𓍯𓂋 𓏤𓎛𓄿𓂋𓄿𓍯𓎛";
   return `<!DOCTYPE html>
 <html lang="ja">
@@ -121,6 +121,8 @@ function layout(options: {
   <meta name="twitter:description" content="${escapeHtml(description)}">
   <meta name="twitter:image" content="${escapeHtml(image)}">
   <meta name="twitter:image:alt" content="Hieroglitter">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/app.css">
 </head>
 <body>
