@@ -96,7 +96,7 @@ function layout(options: {
   flash: FlashKind | null;
   main: string;
 }): string {
-  const image = `${options.origin}/rosetta_stone.png`;
+  const image = `${options.origin}/og.png`;
   const description = "𓇋𓈖𓆑𓍯𓂋𓅓𓄿𓏏𓇋𓍯𓈖 𓋴𓎛𓄿𓂋𓇋𓈖𓎼 𓄿𓏤𓏤 𓆑𓍯𓂋 𓏤𓎛𓄿𓂋𓄿𓍯𓎛";
   return `<!DOCTYPE html>
 <html lang="ja">
@@ -104,12 +104,23 @@ function layout(options: {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>Hieroglitter</title>
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:site" content="hieroglitter">
-  <meta property="og:url" content="${escapeHtml(options.origin)}">
-  <meta property="og:title" content="hieroglitter">
+  <meta name="description" content="${escapeHtml(description)}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hieroglitter">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="${escapeHtml(options.origin)}/">
+  <meta property="og:title" content="Hieroglitter">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:image" content="${escapeHtml(image)}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hieroglitter">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hieroglitter">
+  <meta name="twitter:description" content="${escapeHtml(description)}">
+  <meta name="twitter:image" content="${escapeHtml(image)}">
+  <meta name="twitter:image:alt" content="Hieroglitter">
   <link rel="stylesheet" href="/app.css">
 </head>
 <body>
