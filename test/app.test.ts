@@ -119,6 +119,10 @@ describe("タイムライン", () => {
     expect(html).toContain('<meta property="og:image:width" content="1200">');
     expect(html).toContain('<meta property="og:image:height" content="630">');
     expect(readFileSync("public/og.png").subarray(0, 4).toString("hex")).toBe("89504e47");
+    expect(html).toContain('<link rel="icon" href="/favicon.ico"');
+    expect(html).toContain('<link rel="apple-touch-icon" href="/apple-touch-icon.png">');
+    expect(readFileSync("public/favicon.ico").subarray(0, 4).toString("hex")).toBe("00000100");
+    expect(readFileSync("public/apple-touch-icon.png").subarray(0, 4).toString("hex")).toBe("89504e47");
   });
 
   it("ログインしていないとログイン画面へ戻す", async () => {
